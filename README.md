@@ -8,7 +8,7 @@
 A minimalist, modern **Electronic Press Kit (EPK)** classic WordPress theme built specifically for **DJs, music producers, and electronic artists** (showcased with the **Jenko Palmer** EPK concept). Engineered for visual elegance, fast Core Web Vitals (`0.000 CLS`, locally bundled SIL OFL 1.1 WOFF2 fonts), WCAG AA accessibility, and 100% **WordPress.org Theme Directory** compliance — with zero page-builder bloat.
 
 - **Live Interactive Preview:** [https://arramuse-lab.github.io/MusicDJ/88/](https://arramuse-lab.github.io/MusicDJ/88/) *(try all 4 visual presets, discography filters, and one-click email copy live)*
-- **Direct WordPress Theme Download (`v1.0.0`):** [Download `musicdj-epk.zip`](https://github.com/arramuse-lab/MusicDJ/releases/download/v1.0.0/musicdj-epk.zip) · [SHA-256 Checksums](https://github.com/arramuse-lab/MusicDJ/releases/download/v1.0.0/SHA256SUMS.txt)
+- **Direct WordPress Theme Download (`v1.0.0`):** [Download `musicdj-epk.zip`](https://github.com/arramuse-lab/MusicDJ/raw/downloads/musicdj-epk.zip) · [SHA-256 Checksums](https://github.com/arramuse-lab/MusicDJ/raw/downloads/SHA256SUMS.txt)
 
 ---
 
@@ -62,7 +62,7 @@ A minimalist, modern **Electronic Press Kit (EPK)** classic WordPress theme buil
 
 ## Installation
 
-1. Download [`musicdj-epk.zip`](https://github.com/arramuse-lab/MusicDJ/releases/download/v1.0.0/musicdj-epk.zip) from the [v1.0.0 Release](https://github.com/arramuse-lab/MusicDJ/releases/tag/v1.0.0).
+1. Download [`musicdj-epk.zip`](https://github.com/arramuse-lab/MusicDJ/raw/downloads/musicdj-epk.zip) from the [v1.0.0 Release](https://github.com/arramuse-lab/MusicDJ/releases/tag/v1.0.0).
 2. In your WordPress Dashboard, go to **Appearance → Themes → Add New → Upload Theme**, select `musicdj-epk.zip`, and click **Install Now → Activate**.
 3. Open **Appearance → MusicDJ EPK Settings** to edit your stage name, artist portrait/artwork, discography list, streaming URLs, short biography, booking email, social links, and 1-click visual preset.
 4. Optionally configure menus under **Appearance → Menus** (*Primary Navigation*, *Social Links Menu*, *Footer Navigation*).
