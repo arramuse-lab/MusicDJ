@@ -1077,7 +1077,7 @@ body.mdj-scheme-dark .mdj-post-cat {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	padding: 8px 13px;
+	padding: 9px 14px;
 	border-radius: var(--mdj-radius-sm);
 	border: 1px solid var(--mdj-border);
 	color: var(--mdj-text);
@@ -1087,10 +1087,22 @@ body.mdj-scheme-dark .mdj-post-cat {
 	text-decoration: none;
 }
 
+.mdj-social-pills a svg {
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	color: var(--mdj-muted);
+	transition: color 180ms var(--mdj-ease);
+}
+
 .mdj-social-pills a:hover {
 	border-color: var(--mdj-border-strong);
 	background: var(--mdj-hover-bg);
 	color: var(--mdj-heading);
+}
+
+.mdj-social-pills a:hover svg {
+	color: var(--mdj-accent);
 }
 
 .mdj-social-icons a {
