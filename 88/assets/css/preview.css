@@ -1,0 +1,86 @@
+@font-face {
+	font-family: 'Inter';
+	src: url('../fonts/inter-variable-latin.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Space Grotesk';
+	src: url('../fonts/space-grotesk-400-latin.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Space Grotesk';
+	src: url('../fonts/space-grotesk-500-latin.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Space Grotesk';
+	src: url('../fonts/space-grotesk-700-latin.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+.mdj-footer {
+	padding-bottom: 104px;
+}
+
+.mdj-preview-dock {
+	position: fixed;
+	bottom: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 200;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 8px 12px;
+	background: rgba(16, 16, 20, 0.92);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 999px;
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+	max-width: calc(100vw - 24px);
+}
+
+.mdj-dock-label {
+	color: #a1a1aa;
+	font-family: var(--mdj-font-display);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	padding: 0 8px 0 6px;
+}
+
+.mdj-dock-btn {
+	padding: 6px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	background: transparent;
+	color: #e4e4e7;
+	font-family: var(--mdj-font-display);
+	font-size: 0.78rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.mdj-dock-btn:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.mdj-dock-btn.is-active {
+	background: #d91e2a;
+	border-color: #d91e2a;
+	color: #ffffff;
+}

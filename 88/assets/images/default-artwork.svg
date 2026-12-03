@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Minimalist Vinyl Record Artwork">
+  <defs>
+    <radialGradient id="mdj-bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#261014"/>
+      <stop offset="55%" stop-color="#111115"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+    <radialGradient id="mdj-label" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#E62B38"/>
+      <stop offset="100%" stop-color="#9A111B"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#mdj-bg)"/>
+  <circle cx="300" cy="300" r="228" fill="#0D0D10" stroke="#25252B" stroke-width="1.5"/>
+  <circle cx="300" cy="300" r="204" fill="none" stroke="#1E1E24" stroke-width="1"/>
+  <circle cx="300" cy="300" r="180" fill="none" stroke="#1A1A20" stroke-width="1"/>
+  <circle cx="300" cy="300" r="156" fill="none" stroke="#1F1F26" stroke-width="1"/>
+  <circle cx="300" cy="300" r="132" fill="none" stroke="#1A1A20" stroke-width="1"/>
+  <circle cx="300" cy="300" r="108" fill="none" stroke="#24242B" stroke-width="1"/>
+  <circle cx="300" cy="300" r="82" fill="url(#mdj-label)"/>
+  <circle cx="300" cy="300" r="56" fill="none" stroke="#F5F3EE" stroke-opacity="0.28" stroke-width="1"/>
+  <circle cx="300" cy="300" r="12" fill="#09090B"/>
+  <line x1="48" y1="548" x2="210" y2="548" stroke="#D91E2A" stroke-width="2"/>
+  <rect x="48" y="48" width="12" height="12" fill="#D91E2A"/>
+  <rect x="68" y="52" width="64" height="4" fill="#F5F3EE" fill-opacity="0.45"/>
+</svg>
