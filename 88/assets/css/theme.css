@@ -753,9 +753,9 @@ body.mdj-scheme-dark .mdj-post-cat {
 
 .mdj-release-row {
 	display: grid;
-	grid-template-columns: 44px minmax(0, 1fr) auto auto;
+	grid-template-columns: 38px minmax(0, 1fr) auto auto;
 	align-items: center;
-	gap: 16px 24px;
+	gap: 14px 20px;
 	padding: 18px 12px;
 	border-bottom: 1px solid var(--mdj-border);
 	transition: background-color 160ms var(--mdj-ease);
@@ -801,30 +801,50 @@ body.mdj-scheme-dark .mdj-post-cat {
 .mdj-release-meta {
 	display: flex;
 	align-items: center;
-	gap: 18px;
+	gap: 14px;
 	color: var(--mdj-muted);
-	font-size: 0.875rem;
+	font-size: 0.84375rem;
 	font-variant-numeric: tabular-nums;
+}
+
+.mdj-release-action {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
 }
 
 .mdj-track-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	padding: 8px 14px;
+	padding: 7px 10px;
 	border-radius: var(--mdj-radius-sm);
 	border: 1px solid var(--mdj-border-strong);
 	color: var(--mdj-heading);
 	font-family: var(--mdj-font-display);
-	font-size: 0.8125rem;
+	font-size: 0.78125rem;
 	font-weight: 500;
 	text-decoration: none;
 	white-space: nowrap;
 }
 
+.mdj-track-link svg {
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	color: var(--mdj-muted);
+	transition: color 160ms var(--mdj-ease);
+}
+
 .mdj-track-link:hover {
 	background: var(--mdj-accent);
 	border-color: var(--mdj-accent);
+	color: var(--mdj-on-accent);
+}
+
+.mdj-track-link:hover svg {
 	color: var(--mdj-on-accent);
 }
 
@@ -1825,6 +1845,21 @@ body.mdj-sidebar-left .mdj-sidebar {
 	body.mdj-sidebar-left .mdj-sidebar {
 		order: 0;
 	}
+
+	.mdj-release-row {
+		grid-template-columns: 34px minmax(0, 1fr);
+		gap: 10px 14px;
+		padding: 16px 8px;
+	}
+
+	.mdj-release-meta {
+		grid-column: 2;
+	}
+
+	.mdj-release-action {
+		grid-column: 2;
+		justify-content: flex-start;
+	}
 }
 
 @media (max-width: 760px) {
@@ -1885,20 +1920,6 @@ body.mdj-sidebar-left .mdj-sidebar {
 
 	.mdj-spotlight-art {
 		max-width: 240px;
-	}
-
-	.mdj-release-row {
-		grid-template-columns: 32px minmax(0, 1fr);
-		gap: 10px 14px;
-		padding: 16px 6px;
-	}
-
-	.mdj-release-meta {
-		grid-column: 2;
-	}
-
-	.mdj-release-action {
-		grid-column: 2;
 	}
 
 	.mdj-platform-grid {
