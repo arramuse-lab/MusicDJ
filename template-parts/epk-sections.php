@@ -204,12 +204,47 @@ $musicdj_epk_platforms = array(
 							<?php endif; ?>
 						</div>
 						<div class="mdj-release-action">
-							<?php if ( ! empty( $musicdj_epk_rel['url'] ) ) : ?>
-								<a class="mdj-track-link" href="<?php echo esc_url( $musicdj_epk_rel['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-									<span><?php echo esc_html( $musicdj_epk_rel['platform'] ); ?></span>
-									<?php echo wp_kses( musicdj_epk_icon_svg( 'arrow-ur' ), $musicdj_epk_svg ); ?>
+							<?php
+							$musicdj_epk_row_url   = ! empty( $musicdj_epk_rel['url'] ) ? $musicdj_epk_rel['url'] : $musicdj_epk_opts['linktree_url'];
+							$musicdj_epk_row_icon  = musicdj_epk_detect_icon_from_url( $musicdj_epk_row_url );
+							$musicdj_epk_row_links = array(
+								array(
+									'key'   => 'youtube',
+									'label' => 'YouTube',
+									'url'   => ( 'youtube' === $musicdj_epk_row_icon ) ? $musicdj_epk_row_url : ( ! empty( $musicdj_epk_opts['youtube_url'] ) ? $musicdj_epk_opts['youtube_url'] : $musicdj_epk_row_url ),
+								),
+								array(
+									'key'   => 'soundcloud',
+									'label' => 'SoundCloud',
+									'url'   => ( 'soundcloud' === $musicdj_epk_row_icon ) ? $musicdj_epk_row_url : $musicdj_epk_opts['soundcloud_url'],
+								),
+								array(
+									'key'   => 'spotify',
+									'label' => 'Spotify',
+									'url'   => ( 'spotify' === $musicdj_epk_row_icon ) ? $musicdj_epk_row_url : $musicdj_epk_opts['spotify_url'],
+								),
+								array(
+									'key'   => 'apple',
+									'label' => 'Apple Music',
+									'url'   => ( 'apple' === $musicdj_epk_row_icon ) ? $musicdj_epk_row_url : $musicdj_epk_opts['apple_music_url'],
+								),
+							);
+							foreach ( $musicdj_epk_row_links as $musicdj_epk_rlink ) :
+								if ( empty( $musicdj_epk_rlink['url'] ) ) {
+									continue;
+								}
+								?>
+								<a
+									class="mdj-track-link"
+									href="<?php echo esc_url( $musicdj_epk_rlink['url'] ); ?>"
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label="<?php echo esc_attr( sprintf( '%s — %s', $musicdj_epk_rel['title'], $musicdj_epk_rlink['label'] ) ); ?>"
+								>
+									<?php echo wp_kses( musicdj_epk_icon_svg( $musicdj_epk_rlink['key'] ), $musicdj_epk_svg ); ?>
+									<span><?php echo esc_html( $musicdj_epk_rlink['label'] ); ?></span>
 								</a>
-							<?php endif; ?>
+							<?php endforeach; ?>
 						</div>
 					</li>
 				<?php endforeach; ?>
