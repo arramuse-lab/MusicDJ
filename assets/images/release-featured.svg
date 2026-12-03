@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Featured Release Cover Artwork">
+  <defs>
+    <radialGradient id="mdj-rel-glow" cx="62%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#D91E2A" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#3B0B10" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0A0A0D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mdj-rel-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3EE" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D91E2A" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#0C0C0F"/>
+  <rect width="600" height="600" fill="url(#mdj-rel-glow)"/>
+  <circle cx="300" cy="300" r="210" fill="none" stroke="#F5F3EE" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="300" cy="300" r="168" fill="none" stroke="#F5F3EE" stroke-opacity="0.14" stroke-width="1"/>
+  <circle cx="300" cy="300" r="124" fill="none" stroke="url(#mdj-rel-ring)" stroke-width="2.5"/>
+  <circle cx="300" cy="300" r="64" fill="#D91E2A"/>
+  <circle cx="300" cy="300" r="20" fill="#0C0C0F"/>
+  <line x1="60" y1="300" x2="148" y2="300" stroke="#F5F3EE" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="452" y1="300" x2="540" y2="300" stroke="#F5F3EE" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="300" y1="60" x2="300" y2="148" stroke="#F5F3EE" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="300" y1="452" x2="300" y2="540" stroke="#F5F3EE" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="44" y="44" width="512" height="512" fill="none" stroke="#F5F3EE" stroke-opacity="0.12" stroke-width="1"/>
+</svg>
