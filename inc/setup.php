@@ -296,6 +296,11 @@ function musicdj_epk_icon_svg( $name ) {
 		'menu'       => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>',
 		'close'      => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
 		'disc'       => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
+		'twitter'    => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>',
+		'facebook'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3Z"/></svg>',
+		'bandcamp'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="3,17 9,7 21,7 15,17"/></svg>',
+		'mixcloud'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 17h10a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 7.2 8.8 3.6 3.6 0 0 0 6.5 17Z"/><path d="M19.5 10.5c1 .9 1.5 2 1.5 3.2"/></svg>',
+		'beatport'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="6"/><path d="M12 8V4l3-1"/><circle cx="12" cy="14" r="2"/></svg>',
 		'link'       => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7"/><path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1l1.6-1.6"/></svg>',
 	);
 
@@ -303,16 +308,19 @@ function musicdj_epk_icon_svg( $name ) {
 }
 
 /**
- * Infer SVG icon key from a social/platform URL host.
+ * Infer SVG icon key from a social/platform URL host, with optional menu label fallback
+ * for smartlinks (e.g. linktr.ee).
  *
- * @param string $url Destination URL.
+ * @param string $url   Destination URL.
+ * @param string $label Optional display label.
  * @return string
  */
-function musicdj_epk_detect_icon_from_url( $url ) {
+function musicdj_epk_detect_icon_from_url( $url, $label = '' ) {
 	$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
-	$map  = array(
+	$host = preg_replace( '/^www\./', '', $host );
+
+	$map = array(
 		'spotify.com'    => 'spotify',
-		'music.apple'    => 'apple',
 		'apple.com'      => 'apple',
 		'soundcloud.com' => 'soundcloud',
 		'youtube.com'    => 'youtube',
@@ -322,28 +330,64 @@ function musicdj_epk_detect_icon_from_url( $url ) {
 		'threads.net'    => 'threads',
 		'wa.me'          => 'whatsapp',
 		'whatsapp.com'   => 'whatsapp',
-		'linktr.ee'      => 'disc',
+		'twitter.com'    => 'twitter',
+		'x.com'          => 'twitter',
+		'facebook.com'   => 'facebook',
+		'fb.com'         => 'facebook',
+		'bandcamp.com'   => 'bandcamp',
+		'mixcloud.com'   => 'mixcloud',
+		'beatport.com'   => 'beatport',
 	);
 
-	foreach ( $map as $needle => $icon ) {
-		if ( false !== strpos( $host, $needle ) ) {
+	foreach ( $map as $domain => $icon ) {
+		$suffix = '.' . $domain;
+		if ( $host === $domain || substr( $host, -strlen( $suffix ) ) === $suffix ) {
 			return $icon;
 		}
+	}
+
+	if ( '' !== trim( (string) $label ) ) {
+		$lbl = strtolower( trim( (string) $label ) );
+		if ( 'x' === $lbl ) {
+			return 'twitter';
+		}
+		$label_map = array(
+			'spotify'    => 'spotify',
+			'apple'      => 'apple',
+			'soundcloud' => 'soundcloud',
+			'youtube'    => 'youtube',
+			'instagram'  => 'instagram',
+			'tiktok'     => 'tiktok',
+			'threads'    => 'threads',
+			'whatsapp'   => 'whatsapp',
+			'twitter'    => 'twitter',
+			'facebook'   => 'facebook',
+			'bandcamp'   => 'bandcamp',
+			'mixcloud'   => 'mixcloud',
+			'beatport'   => 'beatport',
+		);
+		foreach ( $label_map as $keyword => $icon ) {
+			if ( false !== strpos( $lbl, $keyword ) ) {
+				return $icon;
+			}
+		}
+	}
+
+	if ( 'linktr.ee' === $host || substr( $host, -10 ) === '.linktr.ee' ) {
+		return 'disc';
 	}
 
 	return 'link';
 }
 
 /**
- * Render native WordPress Social Links Menu with automatic icon inference, falling back
- * to configured EPK social links when no menu is assigned to the 'social' location.
+ * Retrieve resolved social link items from native WordPress Social Links Menu or EPK settings fallback.
  *
- * @param string $variant Visual style variant ('pill' or 'icon').
+ * @return array<int, array<string, string>>
  */
-function musicdj_epk_render_social_menu( $variant = 'pill' ) {
-	$locations   = get_nav_menu_locations();
-	$svg_allowed = musicdj_epk_allowed_svg_tags();
-	$items       = array();
+function musicdj_epk_get_social_items() {
+	$locations = get_nav_menu_locations();
+	$items     = array();
 
 	if ( isset( $locations['social'] ) && $locations['social'] > 0 ) {
 		$menu_items = wp_get_nav_menu_items( $locations['social'] );
@@ -355,7 +399,7 @@ function musicdj_epk_render_social_menu( $variant = 'pill' ) {
 				$items[] = array(
 					'label' => $menu_item->title,
 					'url'   => $menu_item->url,
-					'icon'  => musicdj_epk_detect_icon_from_url( $menu_item->url ),
+					'icon'  => musicdj_epk_detect_icon_from_url( $menu_item->url, $menu_item->title ),
 				);
 			}
 		}
@@ -407,11 +451,23 @@ function musicdj_epk_render_social_menu( $variant = 'pill' ) {
 		}
 	}
 
+	return $items;
+}
+
+/**
+ * Render native WordPress Social Links Menu with automatic icon inference, falling back
+ * to configured EPK social links when no menu is assigned to the 'social' location.
+ *
+ * @param string $variant Visual style variant ('pill' or 'icon').
+ */
+function musicdj_epk_render_social_menu( $variant = 'pill' ) {
+	$items = musicdj_epk_get_social_items();
 	if ( empty( $items ) ) {
 		return;
 	}
 
-	$cls = 'icon' === $variant ? 'mdj-social-list mdj-social-icons' : 'mdj-social-list mdj-social-pills';
+	$svg_allowed = musicdj_epk_allowed_svg_tags();
+	$cls         = 'icon' === $variant ? 'mdj-social-list mdj-social-icons' : 'mdj-social-list mdj-social-pills';
 	echo '<ul class="' . esc_attr( $cls ) . '">';
 	foreach ( $items as $item ) {
 		echo '<li>';
@@ -431,7 +487,7 @@ function musicdj_epk_render_social_menu( $variant = 'pill' ) {
  */
 function musicdj_epk_fallback_nav() {
 	$opts      = musicdj_epk_get_options();
-	$home_base = is_front_page() ? '' : home_url( '/' );
+	$home_base = ( is_front_page() && ! is_paged() ) ? '' : home_url( '/' );
 	echo '<ul class="mdj-nav-menu">';
 	if ( ! empty( $opts['epk_enabled'] ) ) {
 		echo '<li><a href="' . esc_url( $home_base . '#top' ) . '">' . esc_html__( 'Home', 'musicdj-epk' ) . '</a></li>';

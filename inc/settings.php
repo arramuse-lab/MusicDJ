@@ -25,7 +25,7 @@ function musicdj_epk_get_presets() {
 			'bg_color'     => '#0a0a0c',
 			'surface_color'=> '#141418',
 			'accent_color' => '#d91e2a',
-			'accent_hover' => '#f02e3b',
+			'accent_hover' => '#b91620',
 			'heading_color'=> '#f5f3ee',
 			'text_color'   => '#c9c6be',
 			'muted_color'  => '#9b978f',
@@ -57,7 +57,7 @@ function musicdj_epk_get_presets() {
 			'bg_color'     => '#0c0d12',
 			'surface_color'=> '#1b1c24',
 			'accent_color' => '#d91e2a',
-			'accent_hover' => '#f02e3b',
+			'accent_hover' => '#b91620',
 			'heading_color'=> '#f8f7f4',
 			'text_color'   => '#d1cec6',
 			'muted_color'  => '#a09c94',
@@ -73,7 +73,7 @@ function musicdj_epk_get_presets() {
 			'bg_color'     => '#0b0b0d',
 			'surface_color'=> '#131317',
 			'accent_color' => '#d91e2a',
-			'accent_hover' => '#f02e3b',
+			'accent_hover' => '#b91620',
 			'heading_color'=> '#f5f3ee',
 			'text_color'   => '#c7c5be',
 			'muted_color'  => '#99968e',
@@ -179,6 +179,7 @@ function musicdj_epk_default_options() {
 
 		// Hero / Artist Identity.
 		'stage_name'            => 'JENKO PALMER',
+		'artist_handle'         => '@jenkopalmer',
 		'eyebrow_text'          => __( 'Electronic Press Kit — DJ & Music Producer', 'musicdj-epk' ),
 		'hero_tagline'          => __( 'Groovy Disco, Tech House & Jackin\' House — crafting club-ready rhythms, weekly originals, and high-voltage live sets.', 'musicdj-epk' ),
 		'hero_image'            => '',
@@ -227,21 +228,13 @@ function musicdj_epk_default_options() {
 }
 
 /**
- * Retrieve merged theme options.
+ * Retrieve merged theme options (backed by WordPress core option object cache).
  *
  * @return array<string, mixed>
  */
 function musicdj_epk_get_options() {
-	static $cached = null;
-	if ( null !== $cached && ! is_admin() ) {
-		return $cached;
-	}
-	$saved  = get_option( 'musicdj_epk_options', array() );
-	$merged = wp_parse_args( is_array( $saved ) ? $saved : array(), musicdj_epk_default_options() );
-	if ( ! is_admin() ) {
-		$cached = $merged;
-	}
-	return $merged;
+	$saved = get_option( 'musicdj_epk_options', array() );
+	return wp_parse_args( is_array( $saved ) ? $saved : array(), musicdj_epk_default_options() );
 }
 
 /**
@@ -312,6 +305,7 @@ function musicdj_epk_sanitize_options( $input ) {
 
 	$text_keys = array(
 		'stage_name',
+		'artist_handle',
 		'eyebrow_text',
 		'hero_caption',
 		'primary_cta_label',
@@ -409,6 +403,42 @@ function musicdj_epk_is_dark_hex( $hex ) {
 }
 
 /**
+ * Compute an accessible foreground accent color for links, eyebrows, and hover icons.
+ *
+ * Uses the curated #ff646e tint for the default crimson on dark backgrounds, and
+ * automatically lightens custom dark-mode accent colors so they remain WCAG AA readable.
+ *
+ * @param string $accent_hex Accent hex color.
+ * @param bool   $is_dark    Whether the active canvas is dark.
+ * @return string
+ */
+function musicdj_epk_resolve_accent_text( $accent_hex, $is_dark ) {
+	if ( ! $is_dark ) {
+		return $accent_hex;
+	}
+	if ( '#d91e2a' === strtolower( trim( (string) $accent_hex ) ) ) {
+		return '#ff646e';
+	}
+
+	$rgb = array_map( 'intval', explode( ',', musicdj_epk_hex_to_rgb( $accent_hex ) ) );
+	if ( 3 !== count( $rgb ) ) {
+		return '#ff646e';
+	}
+
+	$lum = ( 0.2126 * $rgb[0] + 0.7152 * $rgb[1] + 0.0722 * $rgb[2] ) / 255;
+	if ( $lum >= 0.48 ) {
+		return $accent_hex;
+	}
+
+	$mix = 0.42;
+	$r   = (int) round( $rgb[0] + ( 255 - $rgb[0] ) * $mix );
+	$g   = (int) round( $rgb[1] + ( 255 - $rgb[1] ) * $mix );
+	$b   = (int) round( $rgb[2] + ( 255 - $rgb[2] ) * $mix );
+
+	return sprintf( '#%02x%02x%02x', min( 255, $r ), min( 255, $g ), min( 255, $b ) );
+}
+
+/**
  * Build dynamic inline CSS containing local @font-face declarations and :root tokens.
  *
  * @return string
@@ -426,6 +456,7 @@ function musicdj_epk_build_dynamic_css() {
 	$radius_sm  = max( 0, $radius - 2 );
 	$radius_lg  = $radius > 0 ? $radius + 4 : 0;
 
+	$accent_text     = musicdj_epk_resolve_accent_text( $opts['accent_color'], $is_dark );
 	$hairline        = $is_dark ? 'rgba(245, 243, 238, 0.11)' : 'rgba(16, 16, 20, 0.11)';
 	$hairline_strong = $is_dark ? 'rgba(245, 243, 238, 0.22)' : 'rgba(16, 16, 20, 0.24)';
 	$input_bg        = $is_dark ? 'rgba(245, 243, 238, 0.05)' : 'rgba(16, 16, 20, 0.04)';
@@ -449,6 +480,7 @@ function musicdj_epk_build_dynamic_css() {
 	$css .= '--mdj-accent:' . esc_attr( $opts['accent_color'] ) . ';';
 	$css .= '--mdj-accent-rgb:' . esc_attr( $accent_rgb ) . ';';
 	$css .= '--mdj-accent-hover:' . esc_attr( $opts['accent_hover'] ) . ';';
+	$css .= '--mdj-accent-text:' . esc_attr( $accent_text ) . ';';
 	$css .= '--mdj-on-accent:#ffffff;';
 	$css .= '--mdj-heading:' . esc_attr( $opts['heading_color'] ) . ';';
 	$css .= '--mdj-text:' . esc_attr( $opts['text_color'] ) . ';';
@@ -678,10 +710,14 @@ function musicdj_epk_render_settings_page() {
 			<!-- 2. Artist Hero -->
 			<section class="mdj-admin-card">
 				<h2><?php esc_html_e( '2. Artist Hero & Stage Identity', 'musicdj-epk' ); ?></h2>
-				<div class="mdj-admin-grid-2">
+				<div class="mdj-admin-grid-3">
 					<div class="mdj-field">
 						<label for="mdj-stage-name"><?php esc_html_e( 'Stage Name', 'musicdj-epk' ); ?></label>
 						<input type="text" id="mdj-stage-name" name="musicdj_epk_options[stage_name]" value="<?php echo esc_attr( $opts['stage_name'] ); ?>" class="regular-text" />
+					</div>
+					<div class="mdj-field">
+						<label for="mdj-artist-handle"><?php esc_html_e( 'Artist Handle', 'musicdj-epk' ); ?></label>
+						<input type="text" id="mdj-artist-handle" name="musicdj_epk_options[artist_handle]" value="<?php echo esc_attr( $opts['artist_handle'] ); ?>" class="regular-text" placeholder="@artistname" />
 					</div>
 					<div class="mdj-field">
 						<label for="mdj-eyebrow-text"><?php esc_html_e( 'Role / Eyebrow Subtitle', 'musicdj-epk' ); ?></label>

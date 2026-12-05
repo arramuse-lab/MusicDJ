@@ -3,7 +3,7 @@ Contributors: arramuselab
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,18 @@ Yes. In **Appearance -> MusicDJ EPK Settings**, toggle off "Show WordPress Posts
 MusicDJ EPK collects zero personal data, sets zero tracking cookies, includes zero analytics or telemetry scripts, and makes zero outbound requests to third-party CDNs or external font servers. All fonts and vector icons are hosted locally within the theme package.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed sticky header overlap with the WordPress Admin Bar (`#wpadminbar`) across desktop, tablet (`<= 782px`), and mobile (`<= 600px`) viewports.
+* Improved WCAG AA contrast across all dark presets (`#b91620` button hover `6.38:1` and dedicated `--mdj-accent-text` token for links, eyebrows, category labels, and hover icons).
+* Added customizable `Artist Handle` setting in Appearance -> MusicDJ EPK Settings instead of hardcoding the portrait handle.
+* Added fallback `execCommand('copy')` recovery when `navigator.clipboard.writeText()` rejects, plus `clearTimeout` debounce for rapid copy-button clicks.
+* Added full WAI-ARIA keyboard tab navigation (`ArrowLeft`, `ArrowRight`, `Home`, `End`, roving `tabindex`) on Music & Releases discography filters.
+* Hid empty discography filter bars, zero-item category tabs, and empty optional EPK wrapper containers gracefully when optional fields are cleared.
+* Removed request-scoped static option caching in `musicdj_epk_get_options()` to rely directly on WordPress core's object cache for fresh Customizer and mid-request updates.
+* Added SVG icons for X/Twitter, Facebook, Bandcamp, Mixcloud, and Beatport, plus label-based smartlink icon inference for Linktree URLs in the Social Links Menu.
+* Fixed fallback primary navigation anchor links on paginated front pages (`! is_paged()`).
+* Added multi-platform streaming links (YouTube, SoundCloud, Spotify, Apple Music) with left-aligned icons on every discography row.
 
 = 1.0.0 =
 * Initial release of MusicDJ EPK.

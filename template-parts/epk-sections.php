@@ -45,6 +45,26 @@ $musicdj_epk_platforms = array(
 		'url'      => $musicdj_epk_opts['youtube_url'],
 	),
 );
+$musicdj_epk_active_platforms = array_values(
+	array_filter(
+		$musicdj_epk_platforms,
+		static function ( $musicdj_epk_p ) {
+			return ! empty( $musicdj_epk_p['url'] );
+		}
+	)
+);
+
+$musicdj_epk_release_cats = array();
+foreach ( $musicdj_epk_releases as $musicdj_epk_r ) {
+	$musicdj_epk_release_cats[ $musicdj_epk_r['category'] ] = true;
+}
+
+$musicdj_epk_has_specs = ! empty( $musicdj_epk_opts['spec_genres'] )
+	|| ! empty( $musicdj_epk_opts['spec_releases'] )
+	|| ! empty( $musicdj_epk_opts['spec_format'] )
+	|| ! empty( $musicdj_epk_opts['spec_press'] );
+
+$musicdj_epk_has_socials = ! empty( musicdj_epk_get_social_items() );
 ?>
 
 <!-- 1. Editorial Artist Hero -->
@@ -63,36 +83,38 @@ $musicdj_epk_platforms = array(
 				<p class="mdj-hero-tagline"><?php echo esc_html( $musicdj_epk_opts['hero_tagline'] ); ?></p>
 			<?php endif; ?>
 
-			<div class="mdj-hero-actions">
-				<?php if ( ! empty( $musicdj_epk_opts['primary_cta_label'] ) ) : ?>
-					<a class="mdj-btn mdj-btn-primary" href="<?php echo esc_url( $musicdj_epk_opts['primary_cta_url'] ); ?>">
-						<?php echo wp_kses( musicdj_epk_icon_svg( 'play' ), $musicdj_epk_svg ); ?>
-						<span><?php echo esc_html( $musicdj_epk_opts['primary_cta_label'] ); ?></span>
-					</a>
-				<?php endif; ?>
+			<?php if ( ! empty( $musicdj_epk_opts['primary_cta_label'] ) || ! empty( $musicdj_epk_opts['secondary_cta_label'] ) ) : ?>
+				<div class="mdj-hero-actions">
+					<?php if ( ! empty( $musicdj_epk_opts['primary_cta_label'] ) ) : ?>
+						<a class="mdj-btn mdj-btn-primary" href="<?php echo esc_url( $musicdj_epk_opts['primary_cta_url'] ); ?>">
+							<?php echo wp_kses( musicdj_epk_icon_svg( 'play' ), $musicdj_epk_svg ); ?>
+							<span><?php echo esc_html( $musicdj_epk_opts['primary_cta_label'] ); ?></span>
+						</a>
+					<?php endif; ?>
 
-				<?php if ( ! empty( $musicdj_epk_opts['secondary_cta_label'] ) ) : ?>
-					<a class="mdj-btn mdj-btn-ghost" href="<?php echo esc_url( $musicdj_epk_opts['secondary_cta_url'] ); ?>">
-						<span><?php echo esc_html( $musicdj_epk_opts['secondary_cta_label'] ); ?></span>
-					</a>
-				<?php endif; ?>
-			</div>
+					<?php if ( ! empty( $musicdj_epk_opts['secondary_cta_label'] ) ) : ?>
+						<a class="mdj-btn mdj-btn-ghost" href="<?php echo esc_url( $musicdj_epk_opts['secondary_cta_url'] ); ?>">
+							<span><?php echo esc_html( $musicdj_epk_opts['secondary_cta_label'] ); ?></span>
+						</a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 
-			<div class="mdj-hero-platforms" aria-label="<?php esc_attr_e( 'Streaming Platforms', 'musicdj-epk' ); ?>">
-				<span class="mdj-micro-label"><?php esc_html_e( 'Stream On', 'musicdj-epk' ); ?></span>
-				<ul class="mdj-hero-platform-links">
-					<?php foreach ( $musicdj_epk_platforms as $musicdj_epk_plat ) : ?>
-						<?php if ( ! empty( $musicdj_epk_plat['url'] ) ) : ?>
+			<?php if ( ! empty( $musicdj_epk_active_platforms ) ) : ?>
+				<div class="mdj-hero-platforms" aria-label="<?php esc_attr_e( 'Streaming Platforms', 'musicdj-epk' ); ?>">
+					<span class="mdj-micro-label"><?php esc_html_e( 'Stream On', 'musicdj-epk' ); ?></span>
+					<ul class="mdj-hero-platform-links">
+						<?php foreach ( $musicdj_epk_active_platforms as $musicdj_epk_plat ) : ?>
 							<li>
 								<a href="<?php echo esc_url( $musicdj_epk_plat['url'] ); ?>" target="_blank" rel="noopener noreferrer">
 									<?php echo wp_kses( musicdj_epk_icon_svg( $musicdj_epk_plat['key'] ), $musicdj_epk_svg ); ?>
 									<span><?php echo esc_html( $musicdj_epk_plat['name'] ); ?></span>
 								</a>
 							</li>
-						<?php endif; ?>
-					<?php endforeach; ?>
-				</ul>
-			</div>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<figure class="mdj-hero-media">
@@ -108,10 +130,14 @@ $musicdj_epk_platforms = array(
 					class="mdj-portrait-img"
 				/>
 			</div>
-			<?php if ( ! empty( $musicdj_epk_opts['hero_caption'] ) ) : ?>
+			<?php if ( ! empty( $musicdj_epk_opts['hero_caption'] ) || ! empty( $musicdj_epk_opts['artist_handle'] ) ) : ?>
 				<figcaption class="mdj-portrait-caption">
-					<span><?php echo esc_html( $musicdj_epk_opts['hero_caption'] ); ?></span>
-					<span class="mdj-portrait-handle">@jenkopalmer</span>
+					<?php if ( ! empty( $musicdj_epk_opts['hero_caption'] ) ) : ?>
+						<span><?php echo esc_html( $musicdj_epk_opts['hero_caption'] ); ?></span>
+					<?php endif; ?>
+					<?php if ( ! empty( $musicdj_epk_opts['artist_handle'] ) ) : ?>
+						<span class="mdj-portrait-handle"><?php echo esc_html( $musicdj_epk_opts['artist_handle'] ); ?></span>
+					<?php endif; ?>
 				</figcaption>
 			<?php endif; ?>
 		</figure>
@@ -127,20 +153,28 @@ $musicdj_epk_platforms = array(
 				<h2 id="mdj-music-heading" class="mdj-section-title"><?php esc_html_e( 'Selected Discography & Mixes', 'musicdj-epk' ); ?></h2>
 			</div>
 
-			<div class="mdj-filter-bar" role="tablist" aria-label="<?php esc_attr_e( 'Filter releases by category', 'musicdj-epk' ); ?>">
-				<button type="button" class="mdj-filter-btn is-active" data-mdj-filter="all" role="tab" aria-selected="true">
-					<?php esc_html_e( 'All', 'musicdj-epk' ); ?>
-				</button>
-				<button type="button" class="mdj-filter-btn" data-mdj-filter="single" role="tab" aria-selected="false">
-					<?php esc_html_e( 'Singles & EPs', 'musicdj-epk' ); ?>
-				</button>
-				<button type="button" class="mdj-filter-btn" data-mdj-filter="remix" role="tab" aria-selected="false">
-					<?php esc_html_e( 'Remixes', 'musicdj-epk' ); ?>
-				</button>
-				<button type="button" class="mdj-filter-btn" data-mdj-filter="set" role="tab" aria-selected="false">
-					<?php esc_html_e( 'DJ Sets', 'musicdj-epk' ); ?>
-				</button>
-			</div>
+			<?php if ( ! empty( $musicdj_epk_releases ) && count( $musicdj_epk_release_cats ) > 1 ) : ?>
+				<div class="mdj-filter-bar" role="tablist" aria-label="<?php esc_attr_e( 'Filter releases by category', 'musicdj-epk' ); ?>">
+					<button type="button" class="mdj-filter-btn is-active" data-mdj-filter="all" role="tab" aria-selected="true">
+						<?php esc_html_e( 'All', 'musicdj-epk' ); ?>
+					</button>
+					<?php if ( ! empty( $musicdj_epk_release_cats['single'] ) ) : ?>
+						<button type="button" class="mdj-filter-btn" data-mdj-filter="single" role="tab" aria-selected="false">
+							<?php esc_html_e( 'Singles & EPs', 'musicdj-epk' ); ?>
+						</button>
+					<?php endif; ?>
+					<?php if ( ! empty( $musicdj_epk_release_cats['remix'] ) ) : ?>
+						<button type="button" class="mdj-filter-btn" data-mdj-filter="remix" role="tab" aria-selected="false">
+							<?php esc_html_e( 'Remixes', 'musicdj-epk' ); ?>
+						</button>
+					<?php endif; ?>
+					<?php if ( ! empty( $musicdj_epk_release_cats['set'] ) ) : ?>
+						<button type="button" class="mdj-filter-btn" data-mdj-filter="set" role="tab" aria-selected="false">
+							<?php esc_html_e( 'DJ Sets', 'musicdj-epk' ); ?>
+						</button>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php if ( ! empty( $musicdj_epk_opts['featured_title'] ) ) : ?>
@@ -166,20 +200,22 @@ $musicdj_epk_platforms = array(
 					<?php if ( ! empty( $musicdj_epk_opts['featured_desc'] ) ) : ?>
 						<p class="mdj-spotlight-desc"><?php echo esc_html( $musicdj_epk_opts['featured_desc'] ); ?></p>
 					<?php endif; ?>
-					<div class="mdj-spotlight-actions">
-						<?php if ( ! empty( $musicdj_epk_opts['featured_url'] ) ) : ?>
-							<a class="mdj-btn mdj-btn-primary" href="<?php echo esc_url( $musicdj_epk_opts['featured_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php echo wp_kses( musicdj_epk_icon_svg( 'play' ), $musicdj_epk_svg ); ?>
-								<span><?php echo esc_html( ! empty( $musicdj_epk_opts['featured_cta'] ) ? $musicdj_epk_opts['featured_cta'] : __( 'Listen Now', 'musicdj-epk' ) ); ?></span>
-							</a>
-						<?php endif; ?>
-						<?php if ( ! empty( $musicdj_epk_opts['linktree_url'] ) ) : ?>
-							<a class="mdj-btn mdj-btn-ghost" href="<?php echo esc_url( $musicdj_epk_opts['linktree_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-								<span><?php esc_html_e( 'All Streaming Links', 'musicdj-epk' ); ?></span>
-								<?php echo wp_kses( musicdj_epk_icon_svg( 'arrow-ur' ), $musicdj_epk_svg ); ?>
-							</a>
-						<?php endif; ?>
-					</div>
+					<?php if ( ! empty( $musicdj_epk_opts['featured_url'] ) || ! empty( $musicdj_epk_opts['linktree_url'] ) ) : ?>
+						<div class="mdj-spotlight-actions">
+							<?php if ( ! empty( $musicdj_epk_opts['featured_url'] ) ) : ?>
+								<a class="mdj-btn mdj-btn-primary" href="<?php echo esc_url( $musicdj_epk_opts['featured_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+									<?php echo wp_kses( musicdj_epk_icon_svg( 'play' ), $musicdj_epk_svg ); ?>
+									<span><?php echo esc_html( ! empty( $musicdj_epk_opts['featured_cta'] ) ? $musicdj_epk_opts['featured_cta'] : __( 'Listen Now', 'musicdj-epk' ) ); ?></span>
+								</a>
+							<?php endif; ?>
+							<?php if ( ! empty( $musicdj_epk_opts['linktree_url'] ) ) : ?>
+								<a class="mdj-btn mdj-btn-ghost" href="<?php echo esc_url( $musicdj_epk_opts['linktree_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+									<span><?php esc_html_e( 'All Streaming Links', 'musicdj-epk' ); ?></span>
+									<?php echo wp_kses( musicdj_epk_icon_svg( 'arrow-ur' ), $musicdj_epk_svg ); ?>
+								</a>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 				</div>
 			</div>
 		<?php endif; ?>
@@ -251,9 +287,9 @@ $musicdj_epk_platforms = array(
 			</ol>
 		<?php endif; ?>
 
-		<div class="mdj-platform-grid" aria-label="<?php esc_attr_e( 'Listen on Streaming Platforms', 'musicdj-epk' ); ?>">
-			<?php foreach ( $musicdj_epk_platforms as $musicdj_epk_plat ) : ?>
-				<?php if ( ! empty( $musicdj_epk_plat['url'] ) ) : ?>
+		<?php if ( ! empty( $musicdj_epk_active_platforms ) ) : ?>
+			<div class="mdj-platform-grid" aria-label="<?php esc_attr_e( 'Listen on Streaming Platforms', 'musicdj-epk' ); ?>">
+				<?php foreach ( $musicdj_epk_active_platforms as $musicdj_epk_plat ) : ?>
 					<a class="mdj-surface mdj-platform-card" href="<?php echo esc_url( $musicdj_epk_plat['url'] ); ?>" target="_blank" rel="noopener noreferrer">
 						<span class="mdj-platform-icon">
 							<?php echo wp_kses( musicdj_epk_icon_svg( $musicdj_epk_plat['key'] ), $musicdj_epk_svg ); ?>
@@ -266,9 +302,9 @@ $musicdj_epk_platforms = array(
 							<?php echo wp_kses( musicdj_epk_icon_svg( 'arrow-ur' ), $musicdj_epk_svg ); ?>
 						</span>
 					</a>
-				<?php endif; ?>
-			<?php endforeach; ?>
-		</div>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
 
@@ -290,32 +326,34 @@ $musicdj_epk_platforms = array(
 					</blockquote>
 				<?php endif; ?>
 
-				<dl class="mdj-spec-list">
-					<?php if ( ! empty( $musicdj_epk_opts['spec_genres'] ) ) : ?>
-						<div class="mdj-spec-item">
-							<dt><?php esc_html_e( 'Sound', 'musicdj-epk' ); ?></dt>
-							<dd><?php echo esc_html( $musicdj_epk_opts['spec_genres'] ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $musicdj_epk_opts['spec_releases'] ) ) : ?>
-						<div class="mdj-spec-item">
-							<dt><?php esc_html_e( 'Catalog', 'musicdj-epk' ); ?></dt>
-							<dd><?php echo esc_html( $musicdj_epk_opts['spec_releases'] ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $musicdj_epk_opts['spec_format'] ) ) : ?>
-						<div class="mdj-spec-item">
-							<dt><?php esc_html_e( 'Performances', 'musicdj-epk' ); ?></dt>
-							<dd><?php echo esc_html( $musicdj_epk_opts['spec_format'] ); ?></dd>
-						</div>
-					<?php endif; ?>
-					<?php if ( ! empty( $musicdj_epk_opts['spec_press'] ) ) : ?>
-						<div class="mdj-spec-item">
-							<dt><?php esc_html_e( 'Press Assets', 'musicdj-epk' ); ?></dt>
-							<dd><?php echo esc_html( $musicdj_epk_opts['spec_press'] ); ?></dd>
-						</div>
-					<?php endif; ?>
-				</dl>
+				<?php if ( $musicdj_epk_has_specs ) : ?>
+					<dl class="mdj-spec-list">
+						<?php if ( ! empty( $musicdj_epk_opts['spec_genres'] ) ) : ?>
+							<div class="mdj-spec-item">
+								<dt><?php esc_html_e( 'Sound', 'musicdj-epk' ); ?></dt>
+								<dd><?php echo esc_html( $musicdj_epk_opts['spec_genres'] ); ?></dd>
+							</div>
+						<?php endif; ?>
+						<?php if ( ! empty( $musicdj_epk_opts['spec_releases'] ) ) : ?>
+							<div class="mdj-spec-item">
+								<dt><?php esc_html_e( 'Catalog', 'musicdj-epk' ); ?></dt>
+								<dd><?php echo esc_html( $musicdj_epk_opts['spec_releases'] ); ?></dd>
+							</div>
+						<?php endif; ?>
+						<?php if ( ! empty( $musicdj_epk_opts['spec_format'] ) ) : ?>
+							<div class="mdj-spec-item">
+								<dt><?php esc_html_e( 'Performances', 'musicdj-epk' ); ?></dt>
+								<dd><?php echo esc_html( $musicdj_epk_opts['spec_format'] ); ?></dd>
+							</div>
+						<?php endif; ?>
+						<?php if ( ! empty( $musicdj_epk_opts['spec_press'] ) ) : ?>
+							<div class="mdj-spec-item">
+								<dt><?php esc_html_e( 'Press Assets', 'musicdj-epk' ); ?></dt>
+								<dd><?php echo esc_html( $musicdj_epk_opts['spec_press'] ); ?></dd>
+							</div>
+						<?php endif; ?>
+					</dl>
+				<?php endif; ?>
 			</div>
 
 			<div class="mdj-about-bio">
@@ -379,25 +417,29 @@ $musicdj_epk_platforms = array(
 					</div>
 				<?php endif; ?>
 
-				<div class="mdj-booking-buttons">
-					<?php if ( ! empty( $musicdj_epk_opts['booking_whatsapp'] ) ) : ?>
-						<a class="mdj-btn mdj-btn-primary" href="<?php echo esc_url( $musicdj_epk_opts['booking_whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo wp_kses( musicdj_epk_icon_svg( 'whatsapp' ), $musicdj_epk_svg ); ?>
-							<span><?php esc_html_e( 'Direct Message / WhatsApp', 'musicdj-epk' ); ?></span>
-						</a>
-					<?php endif; ?>
-					<?php if ( ! empty( $musicdj_epk_opts['linktree_url'] ) ) : ?>
-						<a class="mdj-btn mdj-btn-ghost" href="<?php echo esc_url( $musicdj_epk_opts['linktree_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo wp_kses( musicdj_epk_icon_svg( 'disc' ), $musicdj_epk_svg ); ?>
-							<span><?php esc_html_e( 'Official Press & Linktree', 'musicdj-epk' ); ?></span>
-						</a>
-					<?php endif; ?>
-				</div>
+				<?php if ( ! empty( $musicdj_epk_opts['booking_whatsapp'] ) || ! empty( $musicdj_epk_opts['linktree_url'] ) ) : ?>
+					<div class="mdj-booking-buttons">
+						<?php if ( ! empty( $musicdj_epk_opts['booking_whatsapp'] ) ) : ?>
+							<a class="mdj-btn mdj-btn-primary" href="<?php echo esc_url( $musicdj_epk_opts['booking_whatsapp'] ); ?>" target="_blank" rel="noopener noreferrer">
+								<?php echo wp_kses( musicdj_epk_icon_svg( 'whatsapp' ), $musicdj_epk_svg ); ?>
+								<span><?php esc_html_e( 'Direct Message / WhatsApp', 'musicdj-epk' ); ?></span>
+							</a>
+						<?php endif; ?>
+						<?php if ( ! empty( $musicdj_epk_opts['linktree_url'] ) ) : ?>
+							<a class="mdj-btn mdj-btn-ghost" href="<?php echo esc_url( $musicdj_epk_opts['linktree_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+								<?php echo wp_kses( musicdj_epk_icon_svg( 'disc' ), $musicdj_epk_svg ); ?>
+								<span><?php esc_html_e( 'Official Press & Linktree', 'musicdj-epk' ); ?></span>
+							</a>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
 
-				<div class="mdj-booking-socials">
-					<span class="mdj-micro-label"><?php esc_html_e( 'Social Media & Platforms', 'musicdj-epk' ); ?></span>
-					<?php musicdj_epk_render_social_menu( 'pill' ); ?>
-				</div>
+				<?php if ( $musicdj_epk_has_socials ) : ?>
+					<div class="mdj-booking-socials">
+						<span class="mdj-micro-label"><?php esc_html_e( 'Social Media & Platforms', 'musicdj-epk' ); ?></span>
+						<?php musicdj_epk_render_social_menu( 'pill' ); ?>
+					</div>
+				<?php endif; ?>
 			</div>
 		</div>
 	</div>

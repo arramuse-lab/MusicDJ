@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MusicDJ EPK 1.0.0\n"
+"Project-Id-Version: MusicDJ EPK 1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/MusicDJ/issues\n"
-"POT-Creation-Date: 2026-12-03 08:13+0000\n"
+"POT-Creation-Date: 2026-12-05 04:06+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -232,7 +232,7 @@ msgstr ""
 msgid "Inquire for Bookings"
 msgstr ""
 
-#: inc/breadcrumbs.php:22 inc/setup.php:437 inc/setup.php:442
+#: inc/breadcrumbs.php:22 inc/setup.php:487 inc/setup.php:492
 msgid "Home"
 msgstr ""
 
@@ -285,376 +285,380 @@ msgstr ""
 msgid "Listen"
 msgstr ""
 
-#: inc/settings.php:182
+#: inc/settings.php:183
 msgid "Electronic Press Kit — DJ & Music Producer"
 msgstr ""
 
-#: inc/settings.php:183
+#: inc/settings.php:184
 msgid "Groovy Disco, Tech House & Jackin' House — crafting club-ready rhythms, weekly originals, and high-voltage live sets."
 msgstr ""
 
-#: inc/settings.php:185
+#: inc/settings.php:186
 msgid "Press Still 01 — Official Artist Portrait"
 msgstr ""
 
-#: inc/settings.php:186
+#: inc/settings.php:187
 msgid "Listen to Releases"
 msgstr ""
 
-#: inc/settings.php:188
+#: inc/settings.php:189
 msgid "Booking & Press"
 msgstr ""
 
-#: inc/settings.php:192
+#: inc/settings.php:193
 msgid "Latest Spotlight · 2026"
 msgstr ""
 
-#: inc/settings.php:194
+#: inc/settings.php:195
 msgid "Tech House · Groovy Disco · Out Now on All Streaming Platforms"
 msgstr ""
 
-#: inc/settings.php:195
+#: inc/settings.php:196
 msgid "Punchy basslines, crisp percussion, and warm disco-inflected hooks built directly for peak-hour club floors and festival sound systems."
 msgstr ""
 
-#: inc/settings.php:197
+#: inc/settings.php:198
 msgid "Play Featured Release"
 msgstr ""
 
-#: inc/settings.php:209
+#: inc/settings.php:210
 msgid "Built for late-night floors, tactile grooves, and unfiltered dancefloor momentum."
 msgstr ""
 
-#: inc/settings.php:210
+#: inc/settings.php:211
 msgid "Jenko Palmer is a DJ and electronic music producer blending the infectious warmth of Groovy Disco with the driving pulse of Tech House and Jackin' House. Known for tight percussive engineering and playful club hooks, his catalog bridges underground warehouse energy with sleek modern production."
 msgstr ""
 
-#: inc/settings.php:211
+#: inc/settings.php:212
 msgid "Committed to an uncompromising studio rhythm—releasing fresh originals, club edits, and exclusive SoundCloud remixes every week—Jenko Palmer brings a curated, kinetic presence to every club room, rooftop session, and festival stage."
 msgstr ""
 
-#: inc/settings.php:212
+#: inc/settings.php:213
 msgid "Groovy Disco · Tech House · Jackin' House"
 msgstr ""
 
-#: inc/settings.php:213
+#: inc/settings.php:214
 msgid "Weekly Singles, EPs & Club Remixes"
 msgstr ""
 
-#: inc/settings.php:214
+#: inc/settings.php:215
 msgid "Club Sets · Festivals · Studio Commissions"
 msgstr ""
 
-#: inc/settings.php:215
+#: inc/settings.php:216
 msgid "Hi-Res Press Stills · Bio · Tech Rider"
 msgstr ""
 
-#: inc/settings.php:218
+#: inc/settings.php:219
 msgid "Bookings, Remixes & Press Inquiries"
 msgstr ""
 
-#: inc/settings.php:219
+#: inc/settings.php:220
 msgid "Available for international club nights, festival bookings, remix commissions, and press features. Reach out directly for availability, press stills, and technical rider."
 msgstr ""
 
-#: inc/settings.php:222
+#: inc/settings.php:223
 msgid "Worldwide Bookings · Direct Management"
 msgstr ""
 
-#: inc/settings.php:493 inc/settings.php:494 inc/settings.php:556
+#: inc/settings.php:525 inc/settings.php:526 inc/settings.php:588
 msgid "MusicDJ EPK Settings"
 msgstr ""
 
-#: inc/settings.php:535
+#: inc/settings.php:567
 msgid "Select Artist Artwork"
 msgstr ""
 
-#: inc/settings.php:536
+#: inc/settings.php:568
 msgid "Use Artwork"
 msgstr ""
 
-#: inc/settings.php:557
+#: inc/settings.php:589
 msgid "Configure your artist Electronic Press Kit, music discography, booking details, and 1-click visual theme preset."
 msgstr ""
 
-#: inc/settings.php:560
+#: inc/settings.php:592
 msgid "View Live EPK"
 msgstr ""
 
-#: inc/settings.php:571
+#: inc/settings.php:603
 msgid "1. Visual Preset & Surface System"
 msgstr ""
 
-#: inc/settings.php:572
+#: inc/settings.php:604
 msgid "Visual Preset"
 msgstr ""
 
-#: inc/settings.php:595
+#: inc/settings.php:627
 msgid "Blog & Archive Sidebar"
 msgstr ""
 
-#: inc/settings.php:597
+#: inc/settings.php:629
 msgid "No Sidebar (Full Width Editorial)"
 msgstr ""
 
-#: inc/settings.php:598
+#: inc/settings.php:630
 msgid "Right Sidebar"
 msgstr ""
 
-#: inc/settings.php:599
+#: inc/settings.php:631
 msgid "Left Sidebar"
 msgstr ""
 
-#: inc/settings.php:606
+#: inc/settings.php:638
 msgid "Borderless Surfaces (Liquid Glass style)"
 msgstr ""
 
-#: inc/settings.php:610
+#: inc/settings.php:642
 msgid "Radial Studio Ambient Glow"
 msgstr ""
 
-#: inc/settings.php:617
+#: inc/settings.php:649
 msgid "Display EPK Sections on Homepage"
 msgstr ""
 
-#: inc/settings.php:621
+#: inc/settings.php:653
 msgid "Show WordPress Posts Section on Homepage"
 msgstr ""
 
-#: inc/settings.php:629
+#: inc/settings.php:661
 msgid "Corner Radius"
 msgstr ""
 
-#: inc/settings.php:636
+#: inc/settings.php:668
 msgid "Surface Opacity"
 msgstr ""
 
-#: inc/settings.php:643
+#: inc/settings.php:675
 msgid "Backdrop Blur"
 msgstr ""
 
-#: inc/settings.php:653
+#: inc/settings.php:685
 msgid "Canvas Background"
 msgstr ""
 
-#: inc/settings.php:654
+#: inc/settings.php:686
 msgid "Surface / Card Tint"
 msgstr ""
 
-#: inc/settings.php:655
+#: inc/settings.php:687
 msgid "Primary Accent"
 msgstr ""
 
-#: inc/settings.php:656
+#: inc/settings.php:688
 msgid "Accent Hover"
 msgstr ""
 
-#: inc/settings.php:657
+#: inc/settings.php:689
 msgid "Heading Ink"
 msgstr ""
 
-#: inc/settings.php:658
+#: inc/settings.php:690
 msgid "Body Text"
 msgstr ""
 
-#: inc/settings.php:659
+#: inc/settings.php:691
 msgid "Muted Metadata"
 msgstr ""
 
-#: inc/settings.php:680
+#: inc/settings.php:712
 msgid "2. Artist Hero & Stage Identity"
 msgstr ""
 
-#: inc/settings.php:683
+#: inc/settings.php:715
 msgid "Stage Name"
 msgstr ""
 
-#: inc/settings.php:687
+#: inc/settings.php:719
+msgid "Artist Handle"
+msgstr ""
+
+#: inc/settings.php:723
 msgid "Role / Eyebrow Subtitle"
 msgstr ""
 
-#: inc/settings.php:693
+#: inc/settings.php:729
 msgid "Sonic Positioning Statement"
 msgstr ""
 
-#: inc/settings.php:699
+#: inc/settings.php:735
 msgid "Artist Portrait / Hero Artwork URL"
 msgstr ""
 
-#: inc/settings.php:701
+#: inc/settings.php:737
 msgid "Leave blank to use bundled portrait"
 msgstr ""
 
-#: inc/settings.php:702
+#: inc/settings.php:738
 msgid "Select Image"
 msgstr ""
 
-#: inc/settings.php:706
+#: inc/settings.php:742
 msgid "Portrait Caption"
 msgstr ""
 
-#: inc/settings.php:713
+#: inc/settings.php:749
 msgid "Primary CTA Label"
 msgstr ""
 
-#: inc/settings.php:717
+#: inc/settings.php:753
 msgid "Primary CTA Target"
 msgstr ""
 
-#: inc/settings.php:721
+#: inc/settings.php:757
 msgid "Secondary CTA Label"
 msgstr ""
 
-#: inc/settings.php:725
+#: inc/settings.php:761
 msgid "Secondary CTA Target"
 msgstr ""
 
-#: inc/settings.php:733
+#: inc/settings.php:769
 msgid "3. Music, Releases & Streaming Platforms"
 msgstr ""
 
-#: inc/settings.php:736
+#: inc/settings.php:772
 msgid "Spotlight Eyebrow"
 msgstr ""
 
-#: inc/settings.php:740
+#: inc/settings.php:776
 msgid "Featured Release Title"
 msgstr ""
 
-#: inc/settings.php:747
+#: inc/settings.php:783
 msgid "Featured Release Meta"
 msgstr ""
 
-#: inc/settings.php:751
+#: inc/settings.php:787
 msgid "Featured Release URL"
 msgstr ""
 
-#: inc/settings.php:758
+#: inc/settings.php:794
 msgid "Featured Release Button Label"
 msgstr ""
 
-#: inc/settings.php:762
+#: inc/settings.php:798
 msgid "Featured Release Cover URL"
 msgstr ""
 
-#: inc/settings.php:764
+#: inc/settings.php:800
 msgid "Optional custom cover image"
 msgstr ""
 
-#: inc/settings.php:765
+#: inc/settings.php:801
 msgid "Select Cover"
 msgstr ""
 
-#: inc/settings.php:771
+#: inc/settings.php:807
 msgid "Featured Release Note"
 msgstr ""
 
-#: inc/settings.php:776
+#: inc/settings.php:812
 msgid "Discography Tracklist (one entry per line)"
 msgstr ""
 
-#: inc/settings.php:778
+#: inc/settings.php:814
 msgid "Format: Title | single/remix/set | Format & Genre | Year | Duration | Platform Label | URL"
 msgstr ""
 
-#: inc/settings.php:783
+#: inc/settings.php:819
 msgid "Spotify URL"
 msgstr ""
 
-#: inc/settings.php:787
+#: inc/settings.php:823
 msgid "Apple Music URL"
 msgstr ""
 
-#: inc/settings.php:791
+#: inc/settings.php:827
 msgid "SoundCloud URL"
 msgstr ""
 
-#: inc/settings.php:795
+#: inc/settings.php:831
 msgid "YouTube URL"
 msgstr ""
 
-#: inc/settings.php:799
+#: inc/settings.php:835
 msgid "Linktree / Smartlink Hub URL"
 msgstr ""
 
-#: inc/settings.php:807
+#: inc/settings.php:843
 msgid "4. About & Artist Fact Sheet"
 msgstr ""
 
-#: inc/settings.php:809
+#: inc/settings.php:845
 msgid "Artist Statement Headline"
 msgstr ""
 
-#: inc/settings.php:814
+#: inc/settings.php:850
 msgid "Biography Paragraph 1"
 msgstr ""
 
-#: inc/settings.php:818
+#: inc/settings.php:854
 msgid "Biography Paragraph 2"
 msgstr ""
 
-#: inc/settings.php:824
+#: inc/settings.php:860
 msgid "Sound / Genres"
 msgstr ""
 
-#: inc/settings.php:828
+#: inc/settings.php:864
 msgid "Release Cadence"
 msgstr ""
 
-#: inc/settings.php:832
+#: inc/settings.php:868
 msgid "Live Format"
 msgstr ""
 
-#: inc/settings.php:836 template-parts/epk-sections.php:279
+#: inc/settings.php:872 template-parts/epk-sections.php:351
 msgid "Press Assets"
 msgstr ""
 
-#: inc/settings.php:844
+#: inc/settings.php:880
 msgid "5. Contact, Booking & Social Channels"
 msgstr ""
 
-#: inc/settings.php:847
+#: inc/settings.php:883
 msgid "Booking Heading"
 msgstr ""
 
-#: inc/settings.php:851
+#: inc/settings.php:887
 msgid "Availability / Territory"
 msgstr ""
 
-#: inc/settings.php:856
+#: inc/settings.php:892
 msgid "Booking Description"
 msgstr ""
 
-#: inc/settings.php:861
+#: inc/settings.php:897
 msgid "Booking Email"
 msgstr ""
 
-#: inc/settings.php:865
+#: inc/settings.php:901
 msgid "WhatsApp / Direct Booking URL"
 msgstr ""
 
-#: inc/settings.php:869
+#: inc/settings.php:905
 msgid "Instagram URL"
 msgstr ""
 
-#: inc/settings.php:873
+#: inc/settings.php:909
 msgid "TikTok URL"
 msgstr ""
 
-#: inc/settings.php:877
+#: inc/settings.php:913
 msgid "Threads URL"
 msgstr ""
 
 #. translators: %s: Link to Appearance -> Menus
-#: inc/settings.php:885
+#: inc/settings.php:921
 msgid "Tip: You can also assign a native WordPress Social Links Menu in %s to override the social channel strip."
 msgstr ""
 
-#: inc/settings.php:886
+#: inc/settings.php:922
 msgid "Appearance -> Menus"
 msgstr ""
 
-#: inc/settings.php:892
+#: inc/settings.php:928
 msgid "Save MusicDJ EPK Settings"
 msgstr ""
 
@@ -678,7 +682,7 @@ msgstr ""
 msgid "Copy failed — please copy manually"
 msgstr ""
 
-#: inc/setup.php:137 template-parts/epk-sections.php:340
+#: inc/setup.php:137 template-parts/epk-sections.php:413
 msgid "Copy"
 msgstr ""
 
@@ -690,15 +694,15 @@ msgstr ""
 msgid "(Untitled)"
 msgstr ""
 
-#: inc/setup.php:438
+#: inc/setup.php:488
 msgid "Music"
 msgstr ""
 
-#: inc/setup.php:439
+#: inc/setup.php:489
 msgid "About"
 msgstr ""
 
-#: inc/setup.php:440
+#: inc/setup.php:490
 msgid "Contact"
 msgstr ""
 
@@ -722,103 +726,103 @@ msgstr ""
 msgid "Live DJ Sets & Official Audio"
 msgstr ""
 
-#: template-parts/epk-sections.php:81
+#: template-parts/epk-sections.php:104
 msgid "Streaming Platforms"
 msgstr ""
 
-#: template-parts/epk-sections.php:82
+#: template-parts/epk-sections.php:105
 msgid "Stream On"
 msgstr ""
 
-#: template-parts/epk-sections.php:126
+#: template-parts/epk-sections.php:152
 msgid "01 / Music & Releases"
 msgstr ""
 
-#: template-parts/epk-sections.php:127
+#: template-parts/epk-sections.php:153
 msgid "Selected Discography & Mixes"
 msgstr ""
 
-#: template-parts/epk-sections.php:130
+#: template-parts/epk-sections.php:157
 msgid "Filter releases by category"
 msgstr ""
 
-#: template-parts/epk-sections.php:132
+#: template-parts/epk-sections.php:159
 msgid "All"
 msgstr ""
 
-#: template-parts/epk-sections.php:135
+#: template-parts/epk-sections.php:163
 msgid "Singles & EPs"
 msgstr ""
 
-#: template-parts/epk-sections.php:138
+#: template-parts/epk-sections.php:168
 msgid "Remixes"
 msgstr ""
 
-#: template-parts/epk-sections.php:141
+#: template-parts/epk-sections.php:173
 msgid "DJ Sets"
 msgstr ""
 
-#: template-parts/epk-sections.php:173
+#: template-parts/epk-sections.php:208
 msgid "Listen Now"
 msgstr ""
 
-#: template-parts/epk-sections.php:178
+#: template-parts/epk-sections.php:213
 msgid "All Streaming Links"
 msgstr ""
 
-#: template-parts/epk-sections.php:219
+#: template-parts/epk-sections.php:291
 msgid "Listen on Streaming Platforms"
 msgstr ""
 
-#: template-parts/epk-sections.php:245
+#: template-parts/epk-sections.php:316
 msgid "02 / About"
 msgstr ""
 
-#: template-parts/epk-sections.php:246
+#: template-parts/epk-sections.php:317
 msgid "Artist Biography & Press Profile"
 msgstr ""
 
-#: template-parts/epk-sections.php:261
+#: template-parts/epk-sections.php:333
 msgid "Sound"
 msgstr ""
 
-#: template-parts/epk-sections.php:267
+#: template-parts/epk-sections.php:339
 msgid "Catalog"
 msgstr ""
 
-#: template-parts/epk-sections.php:273
+#: template-parts/epk-sections.php:345
 msgid "Performances"
 msgstr ""
 
-#: template-parts/epk-sections.php:297
+#: template-parts/epk-sections.php:370
 msgid "Explore Official Linktree & Releases Hub"
 msgstr ""
 
-#: template-parts/epk-sections.php:312
+#: template-parts/epk-sections.php:385
 msgid "03 / Contact & Booking"
 msgstr ""
 
-#: template-parts/epk-sections.php:314
+#: template-parts/epk-sections.php:387
 msgid "Bookings & Press Inquiries"
 msgstr ""
 
-#: template-parts/epk-sections.php:327
+#: template-parts/epk-sections.php:400
 msgid "Direct Booking Email"
 msgstr ""
 
-#: template-parts/epk-sections.php:337
+#: template-parts/epk-sections.php:410
 msgid "Copy booking email address"
 msgstr ""
 
-#: template-parts/epk-sections.php:351
+#: template-parts/epk-sections.php:425
 msgid "Direct Message / WhatsApp"
 msgstr ""
 
-#: template-parts/epk-sections.php:357
+#: template-parts/epk-sections.php:431
 msgid "Official Press & Linktree"
 msgstr ""
 
-#: template-parts/epk-sections.php:363
+#: template-parts/epk-sections.php:439
 msgid "Social Media & Platforms"
 msgstr ""
 
