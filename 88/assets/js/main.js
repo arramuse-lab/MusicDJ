@@ -143,39 +143,64 @@
 		}
 	});
 
-	// Discography filter tabs.
+	// Discography filter tabs with WAI-ARIA keyboard support.
 	var filterButtons = document.querySelectorAll('[data-mdj-filter]');
 	var releaseRows = document.querySelectorAll('#mdj-release-ledger .mdj-release-row');
 
 	if (filterButtons.length && releaseRows.length) {
-		Array.prototype.forEach.call(filterButtons, function (btn) {
-			btn.addEventListener('click', function () {
-				var filter = btn.getAttribute('data-mdj-filter') || 'all';
+		var filterList = Array.prototype.slice.call(filterButtons);
 
-				Array.prototype.forEach.call(filterButtons, function (other) {
-					var active = other === btn;
-					other.classList.toggle('is-active', active);
-					other.setAttribute('aria-selected', active ? 'true' : 'false');
-				});
+		function activateFilter(btn) {
+			var filter = btn.getAttribute('data-mdj-filter') || 'all';
 
-				var visibleIndex = 0;
-				Array.prototype.forEach.call(releaseRows, function (row) {
-					var cat = row.getAttribute('data-mdj-category') || 'single';
-					var show = filter === 'all' || cat === filter;
-					row.hidden = !show;
-					if (show) {
-						visibleIndex += 1;
-						var numEl = row.querySelector('.mdj-release-num');
-						if (numEl) {
-							numEl.textContent = (visibleIndex < 10 ? '0' : '') + String(visibleIndex);
-						}
+			filterList.forEach(function (other) {
+				var active = other === btn;
+				other.classList.toggle('is-active', active);
+				other.setAttribute('aria-selected', active ? 'true' : 'false');
+				other.setAttribute('tabindex', active ? '0' : '-1');
+			});
+
+			var visibleIndex = 0;
+			Array.prototype.forEach.call(releaseRows, function (row) {
+				var cat = row.getAttribute('data-mdj-category') || 'single';
+				var show = filter === 'all' || cat === filter;
+				row.hidden = !show;
+				if (show) {
+					visibleIndex += 1;
+					var numEl = row.querySelector('.mdj-release-num');
+					if (numEl) {
+						numEl.textContent = (visibleIndex < 10 ? '0' : '') + String(visibleIndex);
 					}
-				});
+				}
+			});
+		}
+
+		filterList.forEach(function (btn, idx) {
+			btn.setAttribute('tabindex', btn.classList.contains('is-active') ? '0' : '-1');
+			btn.addEventListener('click', function () {
+				activateFilter(btn);
+			});
+			btn.addEventListener('keydown', function (event) {
+				var targetIdx = -1;
+				if (event.key === 'ArrowRight') {
+					targetIdx = (idx + 1) % filterList.length;
+				} else if (event.key === 'ArrowLeft') {
+					targetIdx = (idx - 1 + filterList.length) % filterList.length;
+				} else if (event.key === 'Home') {
+					targetIdx = 0;
+				} else if (event.key === 'End') {
+					targetIdx = filterList.length - 1;
+				}
+				if (targetIdx !== -1) {
+					event.preventDefault();
+					filterList[targetIdx].focus();
+					activateFilter(filterList[targetIdx]);
+				}
 			});
 		});
 	}
 
-	// One-click booking email copy.
+	// One-click booking email copy with graceful fallback & debounce protection.
 	var copyButtons = document.querySelectorAll('[data-mdj-copy]');
 	var l10n = window.musicdjEpkL10n || {
 		copied: 'Email copied to clipboard',
@@ -192,6 +217,9 @@
 			var statusEl = row ? row.querySelector('.mdj-copy-status') : null;
 
 			function markDone(ok) {
+				if (btn._mdjCopyTimer) {
+					window.clearTimeout(btn._mdjCopyTimer);
+				}
 				if (ok) {
 					btn.classList.add('is-copied');
 					if (labelEl) {
@@ -200,7 +228,7 @@
 					if (statusEl) {
 						statusEl.textContent = l10n.copied;
 					}
-					window.setTimeout(function () {
+					btn._mdjCopyTimer = window.setTimeout(function () {
 						btn.classList.remove('is-copied');
 						if (labelEl) {
 							labelEl.textContent = l10n.copyLabel;
@@ -211,16 +239,7 @@
 				}
 			}
 
-			if (navigator.clipboard && navigator.clipboard.writeText) {
-				navigator.clipboard.writeText(text).then(
-					function () {
-						markDone(true);
-					},
-					function () {
-						markDone(false);
-					}
-				);
-			} else {
+			function fallbackCopy() {
 				try {
 					var ta = document.createElement('textarea');
 					ta.value = text;
@@ -235,6 +254,19 @@
 				} catch (err) {
 					markDone(false);
 				}
+			}
+
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(text).then(
+					function () {
+						markDone(true);
+					},
+					function () {
+						fallbackCopy();
+					}
+				);
+			} else {
+				fallbackCopy();
 			}
 		});
 	});

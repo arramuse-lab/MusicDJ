@@ -10,7 +10,8 @@
 	--mdj-header-bg: rgba(10, 10, 12, 0.84);
 	--mdj-accent: #d91e2a;
 	--mdj-accent-rgb: 217, 30, 42;
-	--mdj-accent-hover: #f02e3b;
+	--mdj-accent-hover: #b91620;
+	--mdj-accent-text: #ff646e;
 	--mdj-on-accent: #ffffff;
 	--mdj-heading: #f5f3ee;
 	--mdj-text: #c9c6be;
@@ -41,6 +42,10 @@ html {
 	scroll-behavior: smooth;
 	scroll-padding-top: calc(var(--mdj-header-h) + 24px);
 	-webkit-text-size-adjust: 100%;
+}
+
+html:has(body.admin-bar) {
+	scroll-padding-top: calc(var(--mdj-header-h) + 56px);
 }
 
 body {
@@ -79,7 +84,7 @@ a {
 }
 
 a:hover {
-	color: var(--mdj-accent-hover);
+	color: var(--mdj-accent-text);
 }
 
 :focus-visible {
@@ -194,12 +199,7 @@ body.mdj-borderless .mdj-surface {
 }
 
 .mdj-eyebrow-accent {
-	color: var(--mdj-accent);
-}
-
-body.mdj-scheme-dark .mdj-eyebrow-accent,
-body.mdj-scheme-dark .mdj-post-cat {
-	color: #ff5c66;
+	color: var(--mdj-accent-text);
 }
 
 .mdj-btn {
@@ -300,8 +300,8 @@ body.mdj-scheme-dark .mdj-post-cat {
 }
 
 .mdj-text-link:hover {
-	color: var(--mdj-accent-hover);
-	border-bottom-color: var(--mdj-accent);
+	color: var(--mdj-accent-text);
+	border-bottom-color: var(--mdj-accent-text);
 }
 
 /* ==========================================================================
@@ -316,6 +316,30 @@ body.mdj-scheme-dark .mdj-post-cat {
 	border-bottom: 1px solid var(--mdj-border);
 	backdrop-filter: blur(14px);
 	-webkit-backdrop-filter: blur(14px);
+}
+
+body.admin-bar .mdj-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	html:has(body.admin-bar) {
+		scroll-padding-top: calc(var(--mdj-header-h) + 70px);
+	}
+
+	body.admin-bar .mdj-header {
+		top: 46px;
+	}
+}
+
+@media (max-width: 600px) {
+	html:has(body.admin-bar) {
+		scroll-padding-top: calc(var(--mdj-header-h) + 24px);
+	}
+
+	body.admin-bar .mdj-header {
+		top: 0;
+	}
 }
 
 .mdj-header-inner {
@@ -355,7 +379,7 @@ body.mdj-scheme-dark .mdj-post-cat {
 }
 
 .mdj-brand-title a:hover {
-	color: var(--mdj-accent-hover);
+	color: var(--mdj-accent-text);
 }
 
 .mdj-nav-menu {
@@ -608,7 +632,7 @@ body.mdj-scheme-dark .mdj-post-cat {
 }
 
 .mdj-hero-platform-links a:hover svg {
-	color: var(--mdj-accent);
+	color: var(--mdj-accent-text);
 }
 
 .mdj-hero-media {
@@ -778,7 +802,7 @@ body.mdj-scheme-dark .mdj-post-cat {
 }
 
 .mdj-release-row:hover .mdj-release-num {
-	color: var(--mdj-accent);
+	color: var(--mdj-accent-text);
 }
 
 .mdj-release-main {
@@ -1122,7 +1146,7 @@ body.mdj-scheme-dark .mdj-post-cat {
 }
 
 .mdj-social-pills a:hover svg {
-	color: var(--mdj-accent);
+	color: var(--mdj-accent-text);
 }
 
 .mdj-social-icons a {
@@ -1288,7 +1312,7 @@ body.mdj-sidebar-left .mdj-sidebar {
 }
 
 .mdj-post-cat {
-	color: var(--mdj-accent);
+	color: var(--mdj-accent-text);
 	font-family: var(--mdj-font-display);
 	font-weight: 600;
 	text-decoration: none;
@@ -1751,7 +1775,8 @@ body.mdj-sidebar-left .mdj-sidebar {
 	cursor: pointer;
 }
 
-.comment-form input[type="submit"]:hover {
+.comment-form input[type="submit"]:hover,
+.post-password-form input[type="submit"]:hover {
 	background: var(--mdj-accent-hover);
 }
 
